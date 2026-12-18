@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رسالة سرية لـ آلاء ❤️</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1a0b1e 0%, #3d1136 50%, #1a0b1e 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      color: #fff;
+      position: relative;
+    }
+
+    .bg-heart {
+      position: absolute;
+      bottom: -50px;
+      font-size: 20px;
+      opacity: 0.4;
+      animation: floatUp linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0.5; }
+      100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 105, 180, 0.35);
+      border-radius: 24px;
+      padding: 35px 25px;
+      width: 90%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      z-index: 10;
+    }
+
+    .lock-icon {
+      font-size: 75px;
+      display: inline-block;
+      animation: pulse 1.6s infinite;
+      margin-bottom: 10px;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .lock-title {
+      font-size: 1.4rem;
+      color: #ff85b3;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .hint-text {
+      font-size: 0.95rem;
+      color: #f3d1e3;
+      margin-bottom: 16px;
+    }
+
+    .pass-input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 50px;
+      border: 2px solid rgba(255, 133, 179, 0.4);
+      background: rgba(0, 0, 0, 0.25);
+      color: #fff;
+      font-size: 1.05rem;
+      text-align: center;
+      outline: none;
+      margin-bottom: 10px;
+      direction: ltr;
+      transition: border-color 0.3s ease;
+    }
+
+    .pass-input:focus {
+      border-color: #ff6b9d;
+    }
+
+    .hint-btn {
+      background: transparent;
+      color: #ffb3d9;
+      border: none;
+      font-size: 0.85rem;
+      text-decoration: underline;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .error-msg {
+      color: #ff6b6b;
+      font-size: 0.9rem;
+      min-height: 22px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .shake {
+      animation: shakeAnim 0.4s ease;
+    }
+
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-6px); }
+    }
+
+    .letter-box, .final-box {
+      display: none;
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      color: #ff6b9d;
+      margin-bottom: 10px;
+    }
+
+    .date-badge {
+      display: inline-block;
+      background: rgba(255, 107, 157, 0.2);
+      border: 1px solid rgba(255, 107, 157, 0.4);
+      color: #ffd1e6;
+      padding: 4px 14px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+      direction: ltr;
+    }
+
+    .counter-box {
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 179, 217, 0.25);
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+      color: #ffe6f2;
+    }
+
+    .counter-num {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #ff85b3;
+      margin: 0 4px;
+    }
+
+    .message {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: #f8e6f0;
+      margin-bottom: 20px;
+    }
+
+    .question {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffd1e6;
+      margin-bottom: 16px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      position: relative;
+      min-height: 55px;
+    }
+
+    button {
+      padding: 10px 28px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .primary-btn {
+      background: linear-gradient(45deg, #ff3377, #ff6b9d);
+      color: #fff;
+      box-shadow: 0 5px 20px rgba(255, 51, 119, 0.5);
+    }
+
+    .primary-btn:hover {
+      transform: scale(1.06);
+    }
+
+    #noBtn {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .big-heart {
+      font-size: 80px;
+      animation: pulse 1s infinite;
+    }
+
+    .final-text {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #ff85b3;
+      margin-top: 10px;
+    }
+
+    .sub-text {
+      margin-top: 8px;
+      font-size: 1rem;
+      color: #fce4ec;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="mainCard">
+    <div id="lockBox">
+      <div class="lock-icon">💌🔒</div>
+      <div class="lock-title">رسالة سرية لـ آلاء</div>
+      <p class="hint-text">عشان تفتحي الظرف، اكتبي تاريخ أول يوم بدأنا فيه حكايتنا ✨</p>
+      <input type="text" id="passInput" class="pass-input" placeholder="25/10/2026" autocomplete="off">
+      <div>
+        <button type="button" class="hint-btn" id="hintBtn">محتاجة تلميح؟</button>
+      </div>
+      <div class="error-msg" id="errorMsg"></div>
+      <button type="button" class="primary-btn" id="unlockBtn">افتحي الظرف 🔓</button>
+    </div>
+
+    <div class="letter-box" id="letterBox">
+      <div class="date-badge">Since 25/10/2026 ❤️</div>
+      <div class="counter-box">
+        بقالنا سوا <span class="counter-num" id="daysCount">0</span> يوم مليانين ضحك وحب ✨
+      </div>
+      <h1>إلى آلاء، أجمل حد في حياتي</h1>
+      <p class="message">
+        من يوم 25/10/2026 وحياتي بقى ليها طعم تاني خالص.<br>
+        وجودك في يومي هو أحلى حاجة بتحصل لي،<br>
+        ضحكتك، كلامك، وكل تفصيلة فيكي بتخليني أبتسم غصب عني.<br>
+        ربنا يخليكي ليا دايماً يا آلاء 🤍
+      </p>
+      <div class="question">سؤال صغير بقى... بتحبيني؟</div>
+      <div class="buttons">
+        <button type="button" class="primary-btn" id="yesBtn">أكيد بحبك ❤️</button>
+        <button type="button" id="noBtn">لأ 🙄</button>
+      </div>
+    </div>
+
+    <div class="final-box" id="finalBox">
+      <div class="big-heart">💖</div>
+      <div class="final-text">وأنا بحبك أكتر بكتييير يا آلاء!</div>
+      <div class="sub-text">أحلى قرار في حياتي إني عرفتك ✨</div>
+    </div>
+  </div>
+
+  <script>
+    function createBgHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('bg-heart');
+      const emojis = ['❤️', '💖', '💕', '💗', '✨', '🌹'];
+      heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 18 + 14) + 'px';
+      heart.style.animationDuration = (Math.random() * 5 + 4) + 's';
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 9000);
+    }
+
+    setInterval(createBgHeart, 400);
+
+    // تحويل الأرقام العربية/الفارسية إلى إنجليزية
+    function normalizeDigits(str) {
+      const arabic = '٠١٢٣٤٥٦٧٨٩';
+      const persian = '۰۱۲۳۴۵۶۷۸۹';
+      return str.replace(/[٠-٩۰-۹]/g, ch => {
+        const iAr = arabic.indexOf(ch);
+        if (iAr !== -1) return String(iAr);
+        return String(persian.indexOf(ch));
+      });
+    }
+
+    function updateDaysCounter() {
+      const start = new Date(2026, 9, 25); // 25 أكتوبر 2026
+      const now = new Date();
+      const startMidnight = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+      const nowMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diffDays = Math.max(0, Math.floor((nowMidnight - startMidnight) / (1000 * 60 * 60 * 24)));
+      document.getElementById('daysCount').innerText = diffDays;
+    }
+
+    function checkPassword() {
+      const raw = document.getElementById('passInput').value.trim();
+      const cleaned = normalizeDigits(raw).replace(/[-.\s/]/g, '');
+      const errorMsg = document.getElementById('errorMsg');
+      const card = document.getElementById('mainCard');
+
+      if (cleaned === '25102026') {
+        errorMsg.innerText = '';
+        updateDaysCounter();
+        document.getElementById('lockBox').style.display = 'none';
+        document.getElementById('letterBox').style.display = 'block';
+        for (let i = 0; i < 15; i++) {
+          setTimeout(createBgHeart, i * 80);
+        }
+      } else {
+        errorMsg.innerText = 'لأ غلط يا آلاء! حاولي تفتكري التاريخ 😉';
+        card.classList.remove('shake');
+        void card.offsetWidth;
+        card.classList.add('shake');
+      }
+    }
+
+    function moveNoBtn() {
+      const noBtn = document.getElementById('noBtn');
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 40);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 40);
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = Math.max(10, x) + 'px';
+      noBtn.style.top = Math.max(10, y) + 'px';
+    }
+
+    function sayYes() {
+      document.getElementById('letterBox').style.display = 'none';
+      document.getElementById('noBtn').style.display = 'none';
+      document.getElementById('finalBox').style.display = 'block';
+      for (let i = 0; i < 40; i++) {
+        setTimeout(createBgHeart, i * 60);
+      }
+    }
+
+    document.getElementById('unlockBtn').addEventListener('click', checkPassword);
+    document.getElementById('passInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') checkPassword();
+    });
+    document.getElementById('hintBtn').addEventListener('click', () => {
+      document.getElementById('errorMsg').style.color = '#ffd1e6';
+      document.getElementById('errorMsg').innerText = 'تلميح: الشهر 10 السنة 2026 💡';
+    });
+    document.getElementById('yesBtn').addEventListener('click', sayYes);
+    document.getElementById('noBtn').addEventListener('mouseover', moveNoBtn);
+    document.getElementById('noBtn').addEventListener('touchstart', moveNoBtn);
+  </script>
+
+</body>
+</html>
